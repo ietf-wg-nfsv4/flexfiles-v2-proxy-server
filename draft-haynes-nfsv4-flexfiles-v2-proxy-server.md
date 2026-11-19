@@ -3392,5 +3392,8 @@ registration and metadata-server-issued directives.
 
 Sorin Faibish reviewed the document.
 
+Jon Curley observed that this family of drafts tends to assume
+loosely coupled storage devices.
+
 Chris Inacio, Brian Pawlowski, Chuck Lever, and Gorry
 Fairhurst guided this process.
