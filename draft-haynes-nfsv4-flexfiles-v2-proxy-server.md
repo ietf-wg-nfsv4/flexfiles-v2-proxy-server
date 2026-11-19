@@ -1856,26 +1856,37 @@ subsequent LAYOUTGETs:
     stateid via the ordinary NFSv4.1 layout revocation
     mechanism ({{Section 12.5.5 of RFC8881}}).
 
-3.  Fence the proxy server's backend stateids.  In every
-    coupling mode, the metadata server MUST fence any
-    stateid the proxy server was using against the source or
-    target data servers, so that a delayed write from the
-    (now-terminated) proxy operation cannot land after the
-    revert.  In trusted-stateid tight coupling
+3.  Fence the proxy server's back-end access.  In every
+    coupling mode, the metadata server MUST fence the proxy
+    server's access to the source and target data servers,
+    so that a delayed write from the (now-terminated) proxy
+    operation cannot land after the revert.  The mechanism
+    depends on the coupling model of those data servers.
+    In trusted-stateid tight coupling
     ({{I-D.haynes-nfsv4-flexfiles-v2}}, sec-TRUST_STATEID)
     the metadata server MUST issue REVOKE_STATEID (or the
     bulk equivalent) against every data server that carried
-    the proxy server's stateid.  In loose coupling the
-    metadata server MUST revoke the proxy server's own
-    NFSv4.1 stateids at the source and target data servers
-    via the data-server-native mechanism.
+    the proxy server's stateid.  Against a loosely coupled
+    data server there is no such stateid to revoke: the
+    proxy server's back-end layout stateid is the anonymous
+    stateid, as it is for any client of a loosely coupled
+    data server, so the metadata server MUST instead rotate
+    the synthetic uid and gid on the affected data files
+    ({{I-D.haynes-nfsv4-flexfiles-v2}},
+    sec-Fencing-Clients).  That rotation fences every client
+    of those data files and not the proxy server alone,
+    which is the limitation the synthetic-id model carries
+    generally; the metadata server reissues credentials to
+    the other clients as they return their layouts.
 
 4.  Drain in-flight I/O.  After steps 1-3, the metadata
     server MUST wait for any in-flight compound the proxy
     server has already issued against a fenced data server
-    to fail (either at the data server, which rejects with
-    NFS4ERR_STALE_STATEID / NFS4ERR_ADMIN_REVOKED, or by
-    transport timeout).  The metadata server MAY use its
+    to fail (either at the data server, which rejects a
+    revoked stateid with NFS4ERR_STALE_STATEID or
+    NFS4ERR_ADMIN_REVOKED and a rotated credential with
+    NFS4ERR_ACCESS, or by transport timeout).  The metadata
+    server MAY use its
     session's own back-channel state to accelerate this
     drain, but MUST NOT declare the abort complete before
     the data servers have had at least one lease period to
