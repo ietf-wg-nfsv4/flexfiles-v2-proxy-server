@@ -3192,12 +3192,21 @@ it issues CB_CHUNK_REPAIR against the post-move layout.
 
 ## TRUST_STATEID / REVOKE_STATEID
 
+This section is about the metadata server -> proxy server
+registration, by which the proxy server admits client I/O.  It is
+not the proxy server's own stateids at the source and target data
+servers, which the proxy server holds as a client of those data
+servers and which {{sec-abort-sequence}} covers.
+
 When the metadata server selects a proxy server for a proxy operation, it issues
 TRUST_STATEID on the proxy server for every client layout stateid that
 will route through the proxy server during PROXY_ACTIVE.  On proxy server
 retirement the metadata server issues REVOKE_STATEID on the retired proxy server.
 This is the same mechanism {{I-D.haynes-nfsv4-flexfiles-v2}}
-defines for any data server in a tightly coupled deployment.
+defines for any data server in a tightly coupled deployment.  That
+document requires the registration of any server the metadata
+server delegates client-I/O admission to, whatever the coupling
+model of the data servers behind a proxy server.
 
 # Open Questions {#sec-open-questions}
 {: removeInRFC="true"}
