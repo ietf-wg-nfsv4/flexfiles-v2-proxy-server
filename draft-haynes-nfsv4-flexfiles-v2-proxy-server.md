@@ -822,7 +822,7 @@ that session: PROXY_REGISTRATION establishes the relationship,
 PROXY_PROGRESS heartbeats and pulls work assignments,
 PROXY_DONE / PROXY_CANCEL report terminal state.  No callback
 program is required for the proxy server protocol -- the session's
-back-channel is unused by this draft (the proxy server may still
+back-channel is unused by this document (the proxy server may still
 establish one for unrelated NFSv4.1 callbacks if it wishes,
 but no proxy-server-protocol op rides on it).
 
@@ -2289,11 +2289,11 @@ deltas into the base records permanently.
 
 This per-instance model and the L1/L2/L3 swap model agree on
 the wire-visible behavior in the simplest case (single mirror
-replacement, omit-and-replace).  The wire ops in this draft
+replacement, omit-and-replace).  The wire ops in this document
 do not require either implementation; a metadata server chooses whichever
 matches its layout-record machinery.
 
-The wire ops in this draft do not constrain the choice; the
+The wire ops in this document do not constrain the choice; the
 per-instance delta model is one known implementation strategy
 that has been used to track the four record-builder invariants
 and a lease-aware reaper for the migration record /
@@ -2881,7 +2881,7 @@ Proxy Server Service Identity Is for the Control Plane Only:
       the metadata server, on which PROXY_REGISTRATION, PROXY_PROGRESS,
       PROXY_DONE, and PROXY_CANCEL all flow on the
       fore-channel; the session's back-channel is not used
-      by this draft).
+      by this document).
    -  Peer-data server session setup for proxy-server-driven data movement
       (reading source data servers, writing destination data servers under
       a `PROXY_OP_MOVE` assignment the metadata server has delivered
@@ -3076,7 +3076,7 @@ implementations may exist.
 reffs is an open-source NFSv4.2 server, metadata server, and erasure-coding
 client.  The reffs source ships a metadata server, a Proxy Server, and a
 multi-encoding client harness used as the working implementation
-for this draft.  reffs is licensed AGPL-3.0-or-later.
+for this document.  reffs is licensed AGPL-3.0-or-later.
 
 reffs implements, at the time of writing:
 
@@ -3365,7 +3365,7 @@ DEVICEID_REGISTRATION generalization:
    exist as a session in the tight-coupling control plane of
    {{I-D.haynes-nfsv4-flexfiles-v2}} (which runs metadata server ->
    data server).  A resolution of this item also settles whether
-   the proxy-server draft
+   the proxy-server document
    introduces a new data-server-initiated session or whether the
    generalized version does.
 
