@@ -1,5 +1,6 @@
 LIBDIR := lib
 INDEX_FORMAT := md
+TEXT_PAGINATION := true
 include $(LIBDIR)/main.mk
 
 $(LIBDIR)/main.mk:
