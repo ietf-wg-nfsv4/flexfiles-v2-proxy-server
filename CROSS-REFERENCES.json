@@ -1,0 +1,119 @@
+{
+  "targets": [
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
+      "anchor": "sec-CB_CHUNK_REPAIR",
+      "section": "12.1"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
+      "anchor": "sec-NFS4ERR_ENCODING_NOT_SUPPORTED",
+      "section": "8.1.1"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
+      "anchor": "sec-chunk_guard_mds",
+      "section": "10.2.4"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
+      "anchor": "sec-repair-selection",
+      "section": "4.4"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-encoding-registry",
+      "anchor": "iana-encoding-types",
+      "section": "6"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "@Definitions",
+      "section": "3"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "fig-EXCHGID4_FLAG_USE_ERASURE_DS",
+      "section": "17"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "fig-ffv2_file_info4",
+      "section": "6.3"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-CSM",
+      "section": "9"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-Fencing-Clients",
+      "section": "4.2"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-encoding-negotiation",
+      "section": "6.11.1"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-ffv2_ds_flags4",
+      "section": "6.4"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-ffv2_layout",
+      "section": "6.2"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-layout-revocation",
+      "section": "16"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-tight-coupling-control",
+      "section": "4.4"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-tight-coupling-layoutget",
+      "section": "4.4.4"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-tight-coupling-principal",
+      "section": "4.4.5"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "anchor": "sec-v2-trusted-stateids",
+      "section": "4.4.3"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-replicated",
+      "anchor": "sec-encoding-replicated",
+      "section": "3"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-trusted-stateids",
+      "anchor": "sec-control",
+      "section": "5"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-trusted-stateids",
+      "anchor": "sec-control-session",
+      "section": "5.1"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-trusted-stateids",
+      "anchor": "sec-layoutget",
+      "section": "5.5"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-trusted-stateids",
+      "anchor": "sec-trust-stateid",
+      "section": "8.4"
+    }
+  ]
+}
