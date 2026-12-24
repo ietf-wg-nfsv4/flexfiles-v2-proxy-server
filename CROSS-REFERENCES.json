@@ -26,67 +26,67 @@
       "section": "6"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "@Definitions",
       "section": "3"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "fig-EXCHGID4_FLAG_USE_ERASURE_DS",
       "section": "17"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "fig-ffv2_file_info4",
       "section": "6.3"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-CSM",
       "section": "9"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-Fencing-Clients",
       "section": "4.2"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-encoding-negotiation",
       "section": "6.11.1"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-ffv2_ds_flags4",
       "section": "6.4"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-ffv2_layout",
       "section": "6.2"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-layout-revocation",
       "section": "16"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-tight-coupling-control",
       "section": "4.4"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-tight-coupling-layoutget",
       "section": "4.4.4"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-tight-coupling-principal",
       "section": "4.4.5"
     },
     {
-      "document": "I-D.haynes-nfsv4-flexfiles-v2-layout",
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-v2-trusted-stateids",
       "section": "4.4.3"
     },

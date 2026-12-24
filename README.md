@@ -55,3 +55,14 @@ an Internet-Draft is submitted.
 loghyr@gmail.com. Protocol discussion happens on the NFSv4 WG list
 (nfsv4@ietf.org) once the work is submitted; until then, open an
 issue in this repository.
+
+
+## Submission and publication identity
+
+The base remains draft-haynes-nfsv4-flexfiles-v2 and continues its
+revision history; the separate layout-named candidate is retired.
+Trusted Stateids and Requirements are independent publication groups.
+The base, Chunks, Registry, six encoding documents, Proxy, and Delta
+form one eleven-document normative dependency component. The versioned
+submission set and exact graph are recorded in the Requirements
+repository's PUBLICATION-PLAN.md and PUBLICATION-PLAN.json.

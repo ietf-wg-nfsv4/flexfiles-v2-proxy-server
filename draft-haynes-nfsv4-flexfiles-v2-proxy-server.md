@@ -9,10 +9,13 @@ ipr: trust200902
 area: General
 workgroup: Network File System Version 4
 keyword: Internet-Draft
-
-stand_alone: yes
-pi: [toc, sortrefs, symrefs, docmapping, comments]
-
+stand_alone: true
+pi:
+- toc
+- sortrefs
+- symrefs
+- docmapping
+- comments
 venue:
   group: Network File System Version 4
   type: Working Group
@@ -20,14 +23,11 @@ venue:
   arch: https://mailarchive.ietf.org/arch/browse/nfsv4/
   github: ietf-wg-nfsv4/flexfiles-v2-proxy-server
   latest: https://ietf-wg-nfsv4.github.io/flexfiles-v2-proxy-server/draft-haynes-nfsv4-flexfiles-v2-proxy-server.html
-
 author:
- -
-    ins: T. Haynes
-    name: Thomas Haynes
-    organization: Hammerspace
-    email: loghyr@gmail.com
-
+- ins: T. Haynes
+  name: Thomas Haynes
+  email: loghyr@gmail.com
+  org: Hammerspace
 normative:
   I-D.haynes-nfsv4-flexfiles-v2-passthrough:
     title: PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type
@@ -36,8 +36,8 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-passthrough-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-passthrough
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-passthrough-00
     display: PASSTHROUGH
   I-D.haynes-nfsv4-flexfiles-v2-chunks:
     title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
@@ -47,8 +47,8 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-chunks
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
     display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
     title: Encoding Framework and Registry for the Flexible File Version 2 Layout
@@ -58,19 +58,19 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-encoding-registry
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
     display: ENCODINGS
-  I-D.haynes-nfsv4-flexfiles-v2-layout:
-    title: The Flexible File Version 2 Layout Type
+  I-D.haynes-nfsv4-flexfiles-v2:
+    title: Parallel NFS (pNFS) Flexible File Layout Version 2
     author:
     - ins: T. Haynes
       name: Thomas Haynes
     seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-layout-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-layout
-    display: LAYOUT
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
+    display: BASE
   I-D.haynes-nfsv4-flexfiles-v2-replicated:
     title: REPLICATED Encoding for the Flexible File Version 2 Layout Type
     author:
@@ -78,8 +78,8 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-replicated-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/flexfiles-v2-replicated
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-replicated-00
     display: REPLICATED
   I-D.haynes-nfsv4-trusted-stateids:
     title: pNFS Trusted Stateid Control Protocol
@@ -88,20 +88,20 @@ normative:
       name: Thomas Haynes
     seriesinfo:
       Internet-Draft: draft-haynes-nfsv4-trusted-stateids-00
-    date: '2026-12-23'
-    target: https://github.com/loghyr/trusted-stateids
+    date: '2026-12-24'
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-trusted-stateids-00
     display: TRUST
-  RFC4506:
-  RFC7861:
-  RFC7863:
-  RFC8178:
-  RFC8881:
-  RFC9289:
-
+  RFC4506: null
+  RFC7861: null
+  RFC7863: null
+  RFC8178: null
+  RFC8881: null
+  RFC9289: null
 informative:
-  RFC7942:
+  RFC7942: null
   POSIX:
-    title: "IEEE Standard for Information Technology--Portable Operating System Interface (POSIX) Base Specifications, Issue 8"
+    title: IEEE Standard for Information Technology--Portable Operating System
+      Interface (POSIX) Base Specifications, Issue 8
     author:
     - org: IEEE
     - org: The Open Group
@@ -109,9 +109,9 @@ informative:
       IEEE: Std 1003.1-2024
     date: 2024
     target: https://standards.ieee.org/ieee/1003.1/7700/
-  RFC1813:
-  RFC7862:
-  RFC8435:
+  RFC1813: null
+  RFC7862: null
+  RFC8435: null
 
 --- abstract
 
@@ -143,7 +143,7 @@ discussion venue, latest rendering, and source location.
 Parallel NFS (pNFS) separates metadata management from data access.
 
 The Flexible File Version 2 Layout Type
-({{I-D.haynes-nfsv4-flexfiles-v2-layout}}) supports client-side erasure coding. The per-chunk
+({{I-D.haynes-nfsv4-flexfiles-v2}}) supports client-side erasure coding. The per-chunk
 repair protocol (CB_CHUNK_REPAIR) in {{Section 12.1 of I-D.haynes-nfsv4-flexfiles-v2-chunks}} lets the metadata server direct an
 active client to reconstruct individual damaged chunks.  That
 mechanism is sufficient for repairs whose scope is a handful of
@@ -200,8 +200,8 @@ The following terms use the definitions in the corresponding
 specifications:
 
 - Data server, metadata server, layout, mirror, mirror set, shard, stripe, and
-  layout XDR types and flags: {{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-layout}} and
-  {{Section 6.2 of I-D.haynes-nfsv4-flexfiles-v2-layout}}.
+  layout XDR types and flags: {{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}} and
+  {{Section 6.2 of I-D.haynes-nfsv4-flexfiles-v2}}.
 - Chunk, chunk state machine, and CHUNK_READ, CHUNK_WRITE,
   CHUNK_FINALIZE, and CHUNK_COMMIT: {{I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
 - Encoding geometry uses k for the number of data shards and m for
@@ -306,7 +306,7 @@ failures that matter during an operation (proxy server, metadata server, data se
 
 The new role is the proxy server, distinct from
 the metadata server and data server roles defined in
-{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-layout}}.  A proxy server registers with a
+{{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}}.  A proxy server registers with a
 metadata server and, on receipt of a directive from that metadata server, performs
 a move, a repair, or an ongoing encoding translation on behalf
 of a client.  The proxy server is opaque to most clients and is
@@ -375,7 +375,7 @@ reasonable future extension.
 Journaling and partial moves:
 :  Move assignments in this revision are always whole-file.
    The proxy server performs a client-side mirroring write
-   (see {{Section 9 of I-D.haynes-nfsv4-flexfiles-v2-layout}}) to all mirrors -- source
+   (see {{Section 9 of I-D.haynes-nfsv4-flexfiles-v2}}) to all mirrors -- source
    D, destination G, and any other mirrors in the file's
    mirror set -- while reading source bytes from any mirror
    in the source set; the two-layout state on the metadata server keeps
@@ -550,7 +550,7 @@ The encoding registry defined in
 every client is required to implement every registered encoding;
 a minimal client, a legacy client, or an NFSv3 client typically
 cannot participate in erasure-coded files at all.  Per the
-encoding-negotiation rules in {{Section 6.11.1 of I-D.haynes-nfsv4-flexfiles-v2-layout}},
+encoding-negotiation rules in {{Section 6.11.1 of I-D.haynes-nfsv4-flexfiles-v2}},
 such a client either retries with a different supported_types
 hint, falls back to metadata-server-terminated I/O, or (this case) is
 routed through a proxy that translates on its behalf.
@@ -677,7 +677,7 @@ Encoding translation crosses two RPC boundaries: client to proxy
 server and proxy server to the backing data servers. Each leg uses
 its selected filehandle and credentials, plus a data stateid when
 its NFS version carries one,
-under {{Section 4.4.3 of I-D.haynes-nfsv4-flexfiles-v2-layout}}. The layout-control
+under {{Section 4.4.3 of I-D.haynes-nfsv4-flexfiles-v2}}. The layout-control
 stateid manages layout state at the metadata server; it is not the
 data-I/O authorization token.
 
@@ -695,7 +695,7 @@ remains a migration control handle that is never used for data I/O.
 Each leg preserves its authorizing identity. The proxy server MUST NOT
 reuse another principal's data grant; credential forwarding follows
 {{sec-credential-forwarding}} and the binding requirements in
-{{Section 4.4.5 of I-D.haynes-nfsv4-flexfiles-v2-layout}}.
+{{Section 4.4.5 of I-D.haynes-nfsv4-flexfiles-v2}}.
 
 ### Why the same PROXY_REGISTRATION machinery
 
@@ -732,7 +732,7 @@ Proxy server:
 The existing roles are unchanged:
 
 Metadata server:
-:  As defined in {{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-layout}}: the
+:  As defined in {{Section 3 of I-D.haynes-nfsv4-flexfiles-v2}}: the
    coordinator for each file, and the authority that issues
    layouts, manages stateids, and selects repair participants.
 
@@ -1104,7 +1104,7 @@ session establishment to identify a proxy-server session
 The value sits outside the existing MASK_PNFS block (0x00070000 in
 {{Section 18.35.3 of RFC8881}}) and adjacent to
 `EXCHGID4_FLAG_USE_ERASURE_DS` (`0x00100000`,
-{{Section 17 of I-D.haynes-nfsv4-flexfiles-v2-layout}}), so that the erasure-data-server
+{{Section 17 of I-D.haynes-nfsv4-flexfiles-v2}}), so that the erasure-data-server
 bit and the proxy-server bit do not collide.  The registration is
 requested in {{iana-considerations}}.
 
@@ -1701,7 +1701,7 @@ at PROXY_REGISTRATION (see PROXY_DONE authorization,
 proxy server does present the `proxy_stateid` to OPEN(CLAIM_PROXY)
 inside the open claim (see {{sec-claim-proxy}}). Initial LAYOUTGET
 uses ordinary OPEN authorization and later layout management uses
-the common layout stateid under {{I-D.haynes-nfsv4-flexfiles-v2-layout}}. The
+the common layout stateid under {{I-D.haynes-nfsv4-flexfiles-v2}}. The
 migration record itself is keyed on the `proxy_stateid`, not on the
 layout stateid subsequently returned by LAYOUTGET.
 
@@ -1924,7 +1924,7 @@ subsequent LAYOUTGETs:
     stateid, as it is for any client of a loosely coupled
     data server, so the metadata server MUST instead rotate
     the synthetic uid and gid on the affected data files
-    ({{Section 4.2 of I-D.haynes-nfsv4-flexfiles-v2-layout}}).  That rotation fences every client
+    ({{Section 4.2 of I-D.haynes-nfsv4-flexfiles-v2}}).  That rotation fences every client
     of those data files and not the proxy server alone,
     which is the limitation the synthetic-id model carries
     generally; the metadata server reissues credentials to
@@ -2103,7 +2103,7 @@ On a LAYOUTGET, the metadata server chooses one of three outcomes:
    and a registered proxy server can translate.  The layout's
    single `ffv2_data_server4` entry has `FFV2_DS_FLAGS_PROXY` set
    on its `ffv2ds_flags` (see
-   {{Section 6.4 of I-D.haynes-nfsv4-flexfiles-v2-layout}}), marking the entry as a
+   {{Section 6.4 of I-D.haynes-nfsv4-flexfiles-v2}}), marking the entry as a
    proxy server rather than a direct data server.  The client
    uses this layout as it would any flexible file v2 layout, sending CHUNK
    ops to the named data server; the proxy server internally
@@ -2251,7 +2251,7 @@ layout-control stateid is used for layout management at the metadata
 server. The proxy server uses the data stateids and credentials selected
 by L3's entries for CHUNK_READ, CHUNK_WRITE,
 CHUNK_FINALIZE, and CHUNK_COMMIT, as specified by
-{{Section 6.3 of I-D.haynes-nfsv4-flexfiles-v2-layout}}. The migration's proxy_stateid4
+{{Section 6.3 of I-D.haynes-nfsv4-flexfiles-v2}}. The migration's proxy_stateid4
 ({{sec-proxy-stateid}}) is a separate control handle and is never
 presented as a LAYOUTGET stateid or a data-I/O stateid. The metadata
 server keys the migration record on proxy_stateid4, whose lifetime
@@ -2363,7 +2363,7 @@ side.
 
 The metadata server installs each independently authorized client
 data grant on the proxy server before advertising the corresponding
-trusted entry, under {{Section 4.4.4 of I-D.haynes-nfsv4-flexfiles-v2-layout}} and
+trusted entry, under {{Section 4.4.4 of I-D.haynes-nfsv4-flexfiles-v2}} and
 {{Section 5.5 of I-D.haynes-nfsv4-trusted-stateids}}. The proxy server validates
 that data grant and its authorizing identity; the common layout-control
 stateid is not registered as an ordinary data grant.
@@ -2539,7 +2539,7 @@ Before the replacement proxy server's layout becomes live, the metadata server
 MUST fence the failed proxy server's data access on every source and
 target data server, using the selected coupling model's grant withdrawal
 or synthetic-credential fence and drain barrier in
-{{Section 16 of I-D.haynes-nfsv4-flexfiles-v2-layout}}. REVOKE_STATEID withdraws a
+{{Section 16 of I-D.haynes-nfsv4-flexfiles-v2}}. REVOKE_STATEID withdraws a
 registered data grant, not L3's shared layout-control stateid.  Fencing closes the window in which a delayed write
 from a failed-but-not-dead proxy server could land after the
 replacement proxy server has taken over -- a two-proxy-server instance of the
@@ -2774,7 +2774,7 @@ The effect of the script is to remove leading blank space from each
 line, plus a sentinel sequence of "///".
 
 The XDR extracted from this document is not self-contained: it
-amends the XDR of {{RFC7863}}, {{I-D.haynes-nfsv4-flexfiles-v2-layout}}, and
+amends the XDR of {{RFC7863}}, {{I-D.haynes-nfsv4-flexfiles-v2}}, and
 {{I-D.haynes-nfsv4-flexfiles-v2-chunks}},
 and the amendment blocks are to be placed at the extension points
 those documents define.
@@ -3205,7 +3205,7 @@ This document requests IANA to register one new bit in the
 "EXCHGID4_FLAG_*" flag space for the ExchangeID operation from
 {{Section 18.35.3 of RFC8881}}.  The requested value is `0x00200000`,
 outside the existing MASK_PNFS block (0x00070000) and clear of the bit
-{{I-D.haynes-nfsv4-flexfiles-v2-layout}} defines; IANA MAY assign a
+{{I-D.haynes-nfsv4-flexfiles-v2}} defines; IANA MAY assign a
 different value at its discretion, in which case the numeric value in
 {{fig-exchgid-flag-use-proxy-server}} and its uses throughout this
 document are updated to match the assignment.
@@ -3269,7 +3269,7 @@ MUST install the independently authorized data grants for the affected
 client identities before advertising their proxy entries. Retirement
 withdraws those data grants and completes the required drain barriers.
 The control operations are defined in {{I-D.haynes-nfsv4-trusted-stateids}}; their
-flexible file v2 binding is defined in {{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2-layout}}.
+flexible file v2 binding is defined in {{Section 4.4 of I-D.haynes-nfsv4-flexfiles-v2}}.
 This front-end authorization requirement is independent of the coupling
 model used by the backing data servers. The shared layout-control
 stateid is neither registered nor revoked as a per-identity data grant.
@@ -3410,7 +3410,7 @@ DEVICEID_REGISTRATION generalization:
    DEVICEID_REGISTRATION, keeping its wire shape for the
    proxy arm and adding typed entries for the other
    capability classes.  The broader op may land in
-   {{I-D.haynes-nfsv4-flexfiles-v2-layout}}, in a dedicated draft, or as
+   {{I-D.haynes-nfsv4-flexfiles-v2}}, in a dedicated draft, or as
    an extension of this document; settlement of that scoping
    question is the open item.
 
