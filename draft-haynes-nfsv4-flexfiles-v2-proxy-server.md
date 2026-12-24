@@ -29,16 +29,16 @@ author:
   email: loghyr@gmail.com
   org: Hammerspace
 normative:
-  I-D.haynes-nfsv4-flexfiles-v2-passthrough:
-    title: PASSTHROUGH Encoding for the Flexible File Version 2 Layout Type
+  I-D.haynes-nfsv4-flexfiles-v2:
+    title: Parallel NFS (pNFS) Flexible File Layout Version 2
     author:
     - ins: T. Haynes
       name: Thomas Haynes
     seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-passthrough-00
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
     date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-passthrough-00
-    display: PASSTHROUGH
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
+    display: BASE
   I-D.haynes-nfsv4-flexfiles-v2-chunks:
     title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
       Type
@@ -51,8 +51,7 @@ normative:
     target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
     display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
-    title: Encoding Framework and Registry for the Flexible File Version 2 Layout
-      Type
+    title: Encoding Framework and Registry
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -61,26 +60,16 @@ normative:
     date: '2026-12-24'
     target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
     display: ENCODINGS
-  I-D.haynes-nfsv4-flexfiles-v2:
-    title: Parallel NFS (pNFS) Flexible File Layout Version 2
+  I-D.haynes-nfsv4-flexfiles-v2-passthrough:
+    title: PASSTHROUGH Encoding
     author:
     - ins: T. Haynes
       name: Thomas Haynes
     seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
+      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-passthrough-00
     date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
-    display: BASE
-  I-D.haynes-nfsv4-flexfiles-v2-replicated:
-    title: REPLICATED Encoding for the Flexible File Version 2 Layout Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-replicated-00
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-replicated-00
-    display: REPLICATED
+    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-passthrough-00
+    display: PASSTHROUGH
   I-D.haynes-nfsv4-trusted-stateids:
     title: pNFS Trusted Stateid Control Protocol
     author:
@@ -98,7 +87,6 @@ normative:
   RFC8881: null
   RFC9289: null
 informative:
-  RFC7942: null
   POSIX:
     title: IEEE Standard for Information Technology--Portable Operating System
       Interface (POSIX) Base Specifications, Issue 8
@@ -111,6 +99,7 @@ informative:
     target: https://standards.ieee.org/ieee/1003.1/7700/
   RFC1813: null
   RFC7862: null
+  RFC7942: null
   RFC8435: null
 
 --- abstract
@@ -560,7 +549,7 @@ above, encoding translation is persistent per client.  The
 file itself is not changing state.  What changes is the layout
 the metadata server hands to an encoding-ignorant client: that client gets a
 single-data server layout naming a translating proxy server, with a coding_type
-the client does support (typically FFV2_ENCODING_REPLICATED ({{Section 3 of I-D.haynes-nfsv4-flexfiles-v2-replicated}}), or
+the client does support (typically FFV2_ENCODING_REPLICATED ({{Section 19.3 of I-D.haynes-nfsv4-flexfiles-v2}}), or
 for NFSv3 clients just a flat NFSv3 data path).  The proxy
 encodes and decodes on the fly against the real data servers; the
 client sees a flat file.
@@ -2778,6 +2767,27 @@ amends the XDR of {{RFC7863}}, {{I-D.haynes-nfsv4-flexfiles-v2}}, and
 {{I-D.haynes-nfsv4-flexfiles-v2-chunks}},
 and the amendment blocks are to be placed at the extension points
 those documents define.
+
+# Mixed-Encoding Layout Binding {#sec-mixed-encoding-binding}
+
+The mixed-encoding layout primitive is defined in
+{{Section 19.1 of I-D.haynes-nfsv4-flexfiles-v2}}. During a proxy-mediated transition, a client
+receives a single layout naming the proxy server, rather than separate
+layouts naming the source and destination encodings. The metadata
+server commits the transition as a single transaction, as specified
+in {{sec-layout-shape}} and {{sec-atomic-commit}} of this document.
+
+The two-mirror layout in {{Section 19.1 of I-D.haynes-nfsv4-flexfiles-v2}} represents the
+metadata server's full mirror set. During a proxy-mediated assimilation
+or migration, an arriving client instead receives a layout naming the
+proxy server as its single endpoint. The proxy server selects which
+of the file's mirrors to read or write on the client's behalf.
+
+A client that cannot access one of the encodings in a heterogeneous
+mirror set can use the encoding translation provided by
+{{sec-encoding-translation}}. This applies to steady-state layouts
+as well as transitions; the base layout's encoding negotiation rules
+remain applicable.
 
 # Security Considerations {#sec-security}
 

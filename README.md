@@ -61,8 +61,11 @@ issue in this repository.
 
 The base remains draft-haynes-nfsv4-flexfiles-v2 and continues its
 revision history; the separate layout-named candidate is retired.
-Trusted Stateids and Requirements are independent publication groups.
-The base, Chunks, Registry, six encoding documents, Proxy, and Delta
-form one eleven-document normative dependency component. The versioned
-submission set and exact graph are recorded in the Requirements
-repository's PUBLICATION-PLAN.md and PUBLICATION-PLAN.json.
+The six planned tracks are Trusted Stateids; Requirements; Registry
+and six encoding specifications; Base and Chunks; Proxy Server; and
+Delta Writes. The encoding track is independent of the consuming
+protocols. Proxy and Delta depend on the core, without a dependency
+from core to either extension. Base and Chunks form the only
+multi-document normative cycle. Exact edges and submission versions
+are recorded in the Requirements repository's PUBLICATION-PLAN.md
+and PUBLICATION-PLAN.json.
