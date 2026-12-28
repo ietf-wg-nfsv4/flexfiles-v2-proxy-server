@@ -642,6 +642,11 @@ PASSTHROUGH read continuation and mirror selection follow
 {{Section 9.1 of I-D.haynes-nfsv4-flexfiles-v2}}. The proxy server applies those rules to its
 backing reads when forming the client-facing count and EOF result.
 
+REPLICATED backing reads follow the replica-disagreement rules in
+{{Section 19.3 of I-D.haynes-nfsv4-flexfiles-v2}}. When those rules prevent selecting
+content, the proxy server MUST fail the client-facing read after
+bounded recovery rather than return an arbitrary replica's bytes.
+
 A write flows:
 
 -  Client: NFSv3 `WRITE` with stable_how and a byte range.
