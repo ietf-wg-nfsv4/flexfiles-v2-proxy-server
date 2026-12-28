@@ -632,11 +632,15 @@ For an NFSv3 client, a read flows:
 -  Proxy: if it does not hold a layout for the file, issues
    `LAYOUTGET` on the metadata server with the client's forwarded
    credentials (see Security Considerations).
--  Proxy: issues `CHUNK_READ` (or v3 `READ` if the data server is
-   NFSv3) against the real data servers, decodes the shards back to
-   plaintext.
+-  Proxy: for PASSTHROUGH, issues ordinary NFS READ using the
+   backing data server's selected NFS version. For a chunked
+   encoding, issues CHUNK_READ and decodes the returned payloads.
 -  Proxy: returns the plaintext bytes in the NFSv3 READ
    reply.
+
+PASSTHROUGH read continuation and mirror selection follow
+{{Section 9.1 of I-D.haynes-nfsv4-flexfiles-v2}}. The proxy server applies those rules to its
+backing reads when forming the client-facing count and EOF result.
 
 A write flows:
 

@@ -57,6 +57,11 @@
     },
     {
       "document": "I-D.haynes-nfsv4-flexfiles-v2",
+      "anchor": "sec-select-mirror",
+      "section": "9.1"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-tight-coupling-control",
       "section": "4.4"
     },
