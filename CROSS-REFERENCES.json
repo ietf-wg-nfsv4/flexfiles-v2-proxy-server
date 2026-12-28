@@ -72,6 +72,11 @@
     },
     {
       "document": "I-D.haynes-nfsv4-flexfiles-v2",
+      "anchor": "sec-tight-coupling-trust-gap",
+      "section": "4.4.6"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-v2-trusted-stateids",
       "section": "4.4.3"
     },
@@ -84,6 +89,16 @@
       "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
       "anchor": "sec-NFS4ERR_ENCODING_NOT_SUPPORTED",
       "section": "8.1.1"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
+      "anchor": "sec-checksum4",
+      "section": "10.7"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",
+      "anchor": "sec-chunk_guard4",
+      "section": "10.2"
     },
     {
       "document": "I-D.haynes-nfsv4-flexfiles-v2-chunks",

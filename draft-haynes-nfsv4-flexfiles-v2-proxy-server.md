@@ -2357,6 +2357,10 @@ trusted entry, under {{Section 4.4.4 of I-D.haynes-nfsv4-flexfiles-v2}} and
 that data grant and its authorizing identity; the common layout-control
 stateid is not registered as an ordinary data grant.
 
+Missing trusted registration follows the bounded recovery rules in
+{{Section 4.4.6 of I-D.haynes-nfsv4-flexfiles-v2}}, including NFS4ERR_TRUST_REQUIRED;
+it does not select the generic storage-error fallback below.
+
 The client handles proxy-server-side errors (NFS4ERR_DELAY, connection
 loss, NFS4ERR_BAD_STATEID) exactly as it would any other data server
 error: report LAYOUTERROR to the metadata server and expect either a new
@@ -3241,11 +3245,20 @@ with a live proxy operation.
 
 ## chunk_guard4
 
-The proxy server enforces chunk_guard4 CAS on the destination mirror
-set on behalf of clients.  The proxy server MAY use the same guard
-values client writes carry through it, or generate fresh
-guard values on the destination side, provided uniqueness on
-the destination is preserved.
+The proxy server enforces chunk_guard4 CAS independently on each
+leg under {{Section 10.2 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}. When a backing CHUNK_WRITE sets
+cwa_guard.cwg_check to TRUE, it uses the expected prior guard
+observed for the destination chunk in that data file's CAS
+namespace. For that check, the proxy server MUST NOT substitute
+a source-side guard or invent a destination prior guard. The
+single-writer path can omit the CAS check under the base rules.
+The destination data server assigns the accepted generation's
+guard under the chunk protocol.
+
+The proxy server computes each backing request's checksum over
+that request's actual guard, owner, payload identifier, length,
+and payload under {{Section 10.7 of I-D.haynes-nfsv4-flexfiles-v2-chunks}}. A checksum from the incoming
+request cannot be reused for a different translated request.
 
 ## CHUNK_LOCK
 
