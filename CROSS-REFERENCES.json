@@ -52,6 +52,11 @@
     },
     {
       "document": "I-D.haynes-nfsv4-flexfiles-v2",
+      "anchor": "sec-io-error-retry-chunked",
+      "section": "8.2"
+    },
+    {
+      "document": "I-D.haynes-nfsv4-flexfiles-v2",
       "anchor": "sec-layout-revocation",
       "section": "16"
     },

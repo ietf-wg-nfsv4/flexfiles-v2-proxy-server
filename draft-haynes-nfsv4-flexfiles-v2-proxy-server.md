@@ -647,6 +647,12 @@ REPLICATED backing reads follow the replica-disagreement rules in
 content, the proxy server MUST fail the client-facing read after
 bounded recovery rather than return an arbitrary replica's bytes.
 
+A proxy-marked layout entry directs data I/O to that endpoint; it
+does not establish ordinary I/O forwarding through the metadata
+server. Chunked metadata-server fallback requires the explicitly
+established translation route and recovery conditions in
+{{Section 8.2 of I-D.haynes-nfsv4-flexfiles-v2}}.
+
 A write flows:
 
 -  Client: NFSv3 `WRITE` with stable_how and a byte range.
